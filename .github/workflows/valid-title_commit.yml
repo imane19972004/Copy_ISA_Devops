@@ -1,0 +1,44 @@
+name: Validate Commit Title
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main, develop]
+
+jobs:
+  commit-title-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get commit title
+        id: commit
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "title=${{ github.event.pull_request.title }}" >> $GITHUB_OUTPUT
+          else
+            title=$(git log -1 --pretty=%s)
+            echo "title=$title" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Validate commit title
+        run: |
+          TITLE="${{ steps.commit.outputs.title }}"
+          echo "Checking commit title: $TITLE"
+
+          REGEX="^(feat|fix|docs|style|refactor|perf|test|chore|ci)(\\([a-zA-Z0-9_-]+\\))?: .+"
+
+          if [[ ! "$TITLE" =~ $REGEX ]]; then
+            echo "❌ Commit title invalide"
+            echo "Format attendu: type(scope?): description"
+            echo "Exemples:"
+            echo "  feat(auth): add login"
+            echo "  fix: correct typo"
+            echo "  ci: add github action"
+            exit 1
+          fi
+
+          echo "✅ Commit title valide"

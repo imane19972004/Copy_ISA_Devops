@@ -1,0 +1,25 @@
+{
+  "name": "isa-devops-25-26-isa-25-26-team-j",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "release": "release-it"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pns-isa-devops/isa-devops-25-26-isa-25-26-team-j.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/pns-isa-devops/isa-devops-25-26-isa-25-26-team-j/issues"
+  },
+  "homepage": "https://github.com/pns-isa-devops/isa-devops-25-26-isa-25-26-team-j#readme",
+  "devDependencies": {
+    "@release-it/conventional-changelog": "^10.0.4",
+    "release-it": "^19.2.4"
+  }
+}
